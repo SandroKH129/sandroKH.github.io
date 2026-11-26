@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio | Web Developer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;500;700&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#f6f7fb; --card:#ffffff; --ink:#12172b; --muted:#57607a; --line:#dde1ee;
+  --accent:#2f3fff;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1222; --card:#171d35; --ink:#eef0fa; --muted:#a2abc7; --line:#2a3254;
+  }
+}
+:root[data-theme="dark"]{--bg:#0e1222; --card:#171d35; --ink:#eef0fa; --muted:#a2abc7; --line:#2a3254}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth; scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.65; font-size:1.05rem;
+}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); background:var(--bg); z-index:10}
+.wrap{max-width:900px; margin:0 auto; padding:0 24px}
+h1,h2,h3{font-family:"Unbounded",system-ui,sans-serif; line-height:1.15; margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent); outline-offset:3px}
+
+nav{display:flex; justify-content:space-between; align-items:center; padding:22px 0; gap:16px; flex-wrap:wrap}
+nav .logo{font-family:"Unbounded",sans-serif; font-weight:800; text-decoration:none}
+nav ul{display:flex; gap:20px; list-style:none; margin:0; padding:0}
+nav a{text-decoration:none; color:var(--muted); font-weight:500}
+nav a:hover{color:var(--ink)}
+
+.hero{padding:56px 0 72px}
+.hero h1{font-size:clamp(2.2rem,7vw,4.4rem); font-weight:800; letter-spacing:-.02em; max-width:18ch; text-wrap:balance}
+.hero h1 span{display:inline-block; border-bottom:.12em solid var(--accent)}
+.hero p{font-size:1.2rem; color:var(--muted); max-width:52ch; margin:24px 0 32px}
+.btns{display:flex; gap:12px; flex-wrap:wrap}
+.btn{
+  display:inline-block; padding:14px 24px; border-radius:12px; font-weight:700; text-decoration:none;
+  border:2px solid var(--ink);
+}
+.btn.main{background:var(--accent); border-color:var(--accent); color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.btn{transition:transform .15s}
+
+.picker{margin-top:44px; display:flex; align-items:center; gap:12px; color:var(--muted); font-size:.95rem; flex-wrap:wrap}
+.picker button{
+  width:34px; height:34px; border-radius:50%; border:3px solid var(--card);
+  box-shadow:0 0 0 2px var(--line); cursor:pointer; padding:0;
+}
+.picker button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink)}
+
+section{padding:56px 0; border-top:1px solid var(--line)}
+section h2{font-size:1.6rem; margin-bottom:28px}
+
+.project{
+  display:grid; grid-template-columns:1fr 1fr; gap:0; background:var(--card);
+  border:1px solid var(--line); border-radius:20px; overflow:hidden; margin-bottom:20px;
+}
+.project .art{
+  background:var(--accent); display:grid; place-items:center; padding:32px; min-height:220px;
+}
+.mini{
+  width:150px; height:150px; border-radius:50%; background:rgba(255,255,255,.15);
+  border:8px solid rgba(255,255,255,.95); display:grid; place-items:center;
+  color:#fff; font-family:"Unbounded",sans-serif; font-weight:800; font-size:1.5rem;
+}
+.project .body{padding:28px}
+.project h3{font-size:1.25rem; margin-bottom:10px}
+.project p{margin:0 0 16px; color:var(--muted)}
+.tags{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px; padding:0; list-style:none}
+.tags li{border:1px solid var(--line); border-radius:999px; padding:3px 12px; font-size:.88rem}
+.links{display:flex; gap:18px; font-weight:700}
+.soon{border:2px dashed var(--line); border-radius:20px; padding:28px; color:var(--muted)}
+.soon strong{color:var(--ink)}
+
+.cols{display:grid; grid-template-columns:1fr 1fr; gap:40px}
+.cols p{margin:0 0 16px}
+.skills{list-style:none; margin:0; padding:0}
+.skills li{display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line)}
+.skills small{color:var(--muted)}
+
+.contact p{max-width:50ch; color:var(--muted)}
+.contact .mail{font-family:"Unbounded",sans-serif; font-size:clamp(1.1rem,4vw,1.8rem); font-weight:600; word-break:break-word}
+footer{padding:32px 0 48px; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line)}
+
+@media (max-width:700px){
+  .project,.cols{grid-template-columns:1fr}
+  .cols{gap:28px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#top" data-fill="name">Your Name</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="top">
+    <h1>Hi, I’m <span data-fill="first">Your Name</span>. I build websites.</h1>
+    <p>I’m an 18-year-old web developer in training. I make clean, working pages with HTML, CSS and JavaScript, and I’m looking for my first internship or junior role.</p>
+    <div class="btns">
+      <a class="btn main" href="#projects">See my work</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+    <div class="picker" role="group" aria-label="Choose accent color">
+      Try a color:
+      <button type="button" data-c="#2f3fff" style="background:#2f3fff" aria-label="Blue" aria-pressed="true"></button>
+      <button type="button" data-c="#0b7a5a" style="background:#0b7a5a" aria-label="Green" aria-pressed="false"></button>
+      <button type="button" data-c="#c21f63" style="background:#c21f63" aria-label="Pink" aria-pressed="false"></button>
+      <button type="button" data-c="#c2410c" style="background:#c2410c" aria-label="Orange" aria-pressed="false"></button>
+    </div>
+  </header>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <article class="project">
+      <div class="art" aria-hidden="true"><div class="mini">25:00</div></div>
+      <div class="body">
+        <h3>Focus Timer</h3>
+        <p>A study timer based on the Pomodoro method, with a task list that remembers what you were working on.</p>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SVG</li><li>localStorage</li></ul>
+        <div class="links">
+          <a data-fill-href="demo" href="#">Live demo</a>
+          <a data-fill-href="github" href="#">Source code</a>
+        </div>
+      </div>
+    </article>
+    <div class="soon"><strong>Next up:</strong> a small website for a local business. Check back soon.</div>
+  </section>
+
+  <section id="about">
+    <h2>About me</h2>
+    <div class="cols">
+      <div>
+        <p>I started learning to program at school and I enjoy turning an idea into something people can actually click and use.</p>
+        <p>I’m most interested in front-end development: layouts that work on any screen, and small interactive features that feel good to use.</p>
+        <p>Right now I’m practicing JavaScript and Git, and building one new project every few weeks.</p>
+      </div>
+      <ul class="skills" aria-label="Skills">
+        <li>HTML <small>Comfortable</small></li>
+        <li>CSS and responsive layout <small>Comfortable</small></li>
+        <li>JavaScript <small>Learning</small></li>
+        <li>Git and GitHub <small>Learning</small></li>
+        <li>React <small>Next</small></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Let’s talk</h2>
+    <p>I’m open to internships, junior roles and small freelance websites. Send me a message and I’ll reply within a couple of days.</p>
+    <p><a class="mail" data-fill-href="mail" data-fill="email" href="#">you@example.com</a></p>
+    <p><a data-fill-href="linkedin" href="#">LinkedIn</a> · <a data-fill-href="github" href="#">GitHub</a></p>
+  </section>
+
+  <footer>© <span id="yr"></span> <span data-fill="name">Your Name</span>. Built by hand with HTML, CSS and JavaScript.</footer>
+</div>
+
+<script>
+/* EDIT THIS BLOCK ONLY: replace the values with your own */
+var ME = {
+  name:  "Sandro Kharazia",
+  first: "Sandro",
+  email: "", /* add your email here, e.g. "name@gmail.com" */
+  linkedin: "https://www.linkedin.com/in/sandro-kharazia-b367a1451/",
+  github:   "https://github.com/SandroKH129",
+  demo:     "https://sandrokh129.github.io/focus-timer/"
+};
+
+/* If no email is set, hide the email line */
+if(!ME.email){ var mailEl = document.querySelector(".mail"); if(mailEl) mailEl.parentNode.remove(); }
+
+document.querySelectorAll("[data-fill]").forEach(function(el){ el.textContent = ME[el.dataset.fill]; });
+document.querySelectorAll("[data-fill-href]").forEach(function(el){
+  var k = el.dataset.fillHref;
+  el.href = k === "mail" ? "mailto:" + ME.email : ME[k];
+  if(k !== "mail") el.target = "_blank", el.rel = "noopener";
+});
+document.title = ME.name + " | Web Developer";
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+var btns = document.querySelectorAll(".picker button");
+function setColor(c){
+  document.documentElement.style.setProperty("--accent", c);
+  btns.forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.c === c)); });
+}
+btns.forEach(function(b){
+  b.addEventListener("click", function(){
+    setColor(b.dataset.c);
+    try{ localStorage.setItem("accent", b.dataset.c); }catch(e){}
+  });
+});
+try{ var saved = localStorage.getItem("accent"); if(saved) setColor(saved); }catch(e){}
+</script>
+</body>
+</html>
